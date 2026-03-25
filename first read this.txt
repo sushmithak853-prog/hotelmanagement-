@@ -1,0 +1,43 @@
+
+this is sql code you have create this db fiirst
+
+
+
+
+CREATE DATABASE IF NOT EXISTS hotel_db;
+USE hotel_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    firstname VARCHAR(50) NOT NULL,
+    lastname VARCHAR(50) NOT NULL,
+    email varchar(15) NOT NULL,
+    mobile VARCHAR(15) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+
+
+
+CREATE TABLE IF NOT EXISTS bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    checkin DATE NOT NULL,
+    checkout DATE NOT NULL,
+    bed_type ENUM('single', 'double', 'suite') NOT NULL,
+    food_plan ENUM('lunch', 'halfboard', 'fullboard') NOT NULL,
+    total_days INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT NOT NULL,
+    card_number VARCHAR(16) NOT NULL,
+    expiry_date VARCHAR(5) NOT NULL,
+    cvv VARCHAR(4) NOT NULL,
+    status ENUM('pending', 'completed') DEFAULT 'pending',
+    FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE
+);

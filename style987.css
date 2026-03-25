@@ -1,0 +1,58 @@
+body {
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #ddd;
+}
+.container {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 300px;
+}
+h2 {
+    color: #f1c40f;
+}
+form input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: rgba(50, 50, 50, 0.8);
+    color: #f1c40f;
+}
+form input::placeholder {
+    color: #ccc;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #f1c40f;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: #d4ac0d;
+}
+p {
+    margin-top: 10px;
+}
+a {
+    color: #f1c40f;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
